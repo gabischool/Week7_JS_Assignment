@@ -7,12 +7,12 @@
 
 
 // The API endpoint that returns a random joke
-const JOKE_URL = "https://official-joke-api.appspot.com/random_joke";
+const JOKE_URL = "https://v2.jokeapi.dev/joke/any?type=twopart&safe-mode";
 
 // Grab the elements where the joke will go
 const setupEl = document.getElementById("setup");
-const punchlineEl = document.getElementById("punchline");
-
+const deliveryEl = document.getElementById("delivery");
+const newjokebtn=document.getElementById("new-joke" )
 
 /* ------------------------------------------------------------
    Task 1 + Task 5: fetchJoke()
@@ -27,13 +27,23 @@ const punchlineEl = document.getElementById("punchline");
 async function fetchJoke() {
   // Show a loading message while we wait for the data
   setupEl.textContent = "Loading...";
-  punchlineEl.textContent = "";
+deliveryEl.textContent = "";
 
   // ✍️ Solve it here ✍️
+try {
+const response = await fetch(JOKE_URL);
 
-   
+const joke = await response.json();
+displayJoke(joke);
+
 }
+ catch (error) {
+console.error(error);
+setupEl.textContent ="Couldn't load a joke"
 
+
+   }
+}
 
 /* ------------------------------------------------------------
    Task 2: displayJoke(joke)
@@ -46,6 +56,8 @@ async function fetchJoke() {
 
 function displayJoke(joke) {
   // ✍️ Solve it here ✍️
+   setupEl.textContent = joke.setup;
+deliveryEl.textContent =joke.delivery;
 
    
 }
@@ -57,7 +69,7 @@ function displayJoke(joke) {
 
 // ✍️ Solve it here ✍️
 
-
+newjokebtn.addEventListener("click",  fetchJoke);
 
 
 /* ------------------------------------------------------------
@@ -65,5 +77,5 @@ function displayJoke(joke) {
    ------------------------------------------------------------ */
 
 // ✍️ Solve it here ✍️
-
+fetchJoke()
 
