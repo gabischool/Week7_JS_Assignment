@@ -31,8 +31,16 @@ async function fetchJoke() {
 
   // ✍️ Solve it here ✍️
 
-   
+   try {
+    const response = await fetch(JOKE_URL);
+    const joke = await response.json();
+    displayJoke(joke);
+  } catch (error) {
+    console.error(error);
+    setupEl.textContent = "Couldn't load a joke";
+  }
 }
+
 
 
 /* ------------------------------------------------------------
@@ -57,7 +65,7 @@ function displayJoke(joke) {
 
 // ✍️ Solve it here ✍️
 
-
+newJokeBtn.addEventListener("click", fetchJoke);
 
 
 /* ------------------------------------------------------------
@@ -66,4 +74,4 @@ function displayJoke(joke) {
 
 // ✍️ Solve it here ✍️
 
-
+fetchJoke();
