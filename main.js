@@ -1,69 +1,92 @@
+ 
 /* ============================================================
    Week 7 — Random Joke Generator
-   ------------------------------------------------------------
-   Fetch a joke from a real API and show it on the page.
-   Click the button to load a new one.
    ============================================================ */
 
-
-// The API endpoint that returns a random joke
+// API endpoint
 const JOKE_URL = "https://official-joke-api.appspot.com/random_joke";
 
-// Grab the elements where the joke will go
+// Select HTML elements
 const setupEl = document.getElementById("setup");
 const punchlineEl = document.getElementById("punchline");
+const newJokeBtn = document.getElementById("new-joke");
 
 
 /* ------------------------------------------------------------
-   Task 1 + Task 5: fetchJoke()
-
-   1. Use fetch() + await to get the data from JOKE_URL
-   2. Use await response.json() to turn it into a JS object
-   3. Pass the joke to displayJoke()
-   5. Wrap it all in try / catch — on error, console.error it
-      and show "Couldn't load a joke" in setupEl
+   Task 1 + Task 5: Fetch Joke
    ------------------------------------------------------------ */
 
 async function fetchJoke() {
-  // Show a loading message while we wait for the data
-  setupEl.textContent = "Loading...";
-  punchlineEl.textContent = "";
 
-  // ✍️ Solve it here ✍️
+    // Show loading message
+    setupEl.textContent = "Loading...";
+    punchlineEl.textContent = "";
 
-   
+    // Disable button while loading
+    newJokeBtn.disabled = true;
+
+    try {
+
+        // Send GET request to API
+        const response = await fetch(JOKE_URL);
+
+        // Check API response
+        if (!response.ok) {
+            throw new Error(`HTTP Error: ${response.status}`);
+        }
+
+        // Convert response into JavaScript object
+        const joke = await response.json();
+
+        // Display joke on the page
+        displayJoke(joke);
+
+        // Log joke data
+        console.log("Joke loaded successfully:", joke);
+
+    } catch (error) {
+
+        // Handle errors
+        console.error("API Error:", error);
+
+        setupEl.textContent = "Couldn't load a joke";
+        punchlineEl.textContent = "";
+
+    } finally {
+
+        // Enable button again
+        newJokeBtn.disabled = false;
+
+    }
 }
 
 
 /* ------------------------------------------------------------
-   Task 2: displayJoke(joke)
-
-   Put the joke on the page, inside the displayJoke function:
-   - set setupEl.textContent to joke.setup
-   - set punchlineEl.textContent to joke.punchline
-   
+   Task 2: Display Joke
    ------------------------------------------------------------ */
 
 function displayJoke(joke) {
-  // ✍️ Solve it here ✍️
 
-   
+    setupEl.textContent = joke.setup;
+
+    punchlineEl.textContent = joke.punchline;
+
 }
 
 
 /* ------------------------------------------------------------
-   Task 4: When #new-joke is clicked, load a new joke
+   Task 4: New Joke Button
    ------------------------------------------------------------ */
 
-// ✍️ Solve it here ✍️
+newJokeBtn.addEventListener("click", function() {
 
+    fetchJoke();
 
+});
 
 
 /* ------------------------------------------------------------
-   Task 3: Load a joke when the page opens
+   Task 3: Load Joke When Page Opens
    ------------------------------------------------------------ */
 
-// ✍️ Solve it here ✍️
-
-
+fetchJoke();
