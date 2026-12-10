@@ -1,3 +1,4 @@
+
 /* ============================================================
    Week 7 — Random Joke Generator
    ------------------------------------------------------------
@@ -7,7 +8,7 @@
 
 
 // The API endpoint that returns a random joke
-const JOKE_URL = "https://official-joke-api.appspot.com/random_joke";
+const JOKE_URL = "https://v2.jokeapi.dev/joke/Any?type=twopart";
 
 // Grab the elements where the joke will go
 const setupEl = document.getElementById("setup");
@@ -29,9 +30,23 @@ async function fetchJoke() {
   setupEl.textContent = "Loading...";
   punchlineEl.textContent = "";
 
-  // ✍️ Solve it here ✍️
+  try {
+    const response = await fetch(JOKE_URL);
 
-   
+    if (!response.ok) {
+      throw new Error("Failed to fetch joke");
+    }
+
+    const joke = await response.json();
+
+    displayJoke(joke);
+
+  } catch (error) {
+    console.error(error);
+
+    setupEl.textContent = "Couldn't load a joke";
+    punchlineEl.textContent = "";
+  }
 }
 
 
@@ -45,9 +60,8 @@ async function fetchJoke() {
    ------------------------------------------------------------ */
 
 function displayJoke(joke) {
-  // ✍️ Solve it here ✍️
-
-   
+  setupEl.textContent = joke.setup;
+  punchlineEl.textContent = joke.delivery;
 }
 
 
@@ -55,15 +69,15 @@ function displayJoke(joke) {
    Task 4: When #new-joke is clicked, load a new joke
    ------------------------------------------------------------ */
 
-// ✍️ Solve it here ✍️
+const newJokeBtn = document.getElementById("new-joke");
 
-
+newJokeBtn.addEventListener("click", () => {
+  fetchJoke();
+});
 
 
 /* ------------------------------------------------------------
    Task 3: Load a joke when the page opens
    ------------------------------------------------------------ */
-
-// ✍️ Solve it here ✍️
-
-
+// solve it 👏
+fetchJoke();
