@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="game-container">
+
+        <header>
+            <h1>🐍 Snake Game</h1>
+            <p>Eat the food. Grow your snake. Don't crash!</p>
+        </header>
+
+        <div class="score-container">
+            <div class="score-box">
+                <span>Score</span>
+                <h2 id="score">0</h2>
+            </div>
+
+            <div class="score-box">
+                <span>High Score</span>
+                <h2 id="highScore">0</h2>
+            </div>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+            <div id="gameOverlay" class="overlay">
+                <h2 id="overlayTitle">Snake Game</h2>
+                <p id="overlayMessage">Press Start to play!</p>
+                <button id="startBtn">Start Game</button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="upBtn">↑</button>
+
+            <div>
+                <button id="leftBtn">←</button>
+                <button id="downBtn">↓</button>
+                <button id="rightBtn">→</button>
+            </div>
+        </div>
+
+        <div class="game-buttons">
+            <button id="pauseBtn">Pause</button>
+            <button id="restartBtn">Restart</button>
+        </div>
+
+        <p class="instructions">
+            Use Arrow Keys or buttons to control the snake.
+        </p>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
