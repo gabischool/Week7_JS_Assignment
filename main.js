@@ -5,14 +5,12 @@
    Click the button to load a new one.
    ============================================================ */
 
-
 // The API endpoint that returns a random joke
-const JOKE_URL = "https://official-joke-api.appspot.com/random_joke";
-
+const JOKE_URL = "https://geek-jokes.sameerkumar.website/api?format=json";
 // Grab the elements where the joke will go
 const setupEl = document.getElementById("setup");
 const punchlineEl = document.getElementById("punchline");
-
+const newJoke = document.getElementById("new-joke");
 
 /* ------------------------------------------------------------
    Task 1 + Task 5: fetchJoke()
@@ -30,10 +28,17 @@ async function fetchJoke() {
   punchlineEl.textContent = "";
 
   // ✍️ Solve it here ✍️
-
-   
+  try {
+    const res = await fetch(JOKE_URL);
+    const data = await res.json();
+    console.log(data);
+    displayJoke(data);
+  } catch (error) {
+    setupEl.textContent = "Couldn't load a joke";
+    console.error(error);
+  }
 }
-
+fetchJoke();
 
 /* ------------------------------------------------------------
    Task 2: displayJoke(joke)
@@ -46,24 +51,20 @@ async function fetchJoke() {
 
 function displayJoke(joke) {
   // ✍️ Solve it here ✍️
-
-   
+  setupEl.textContent = joke.joke;
 }
-
 
 /* ------------------------------------------------------------
    Task 4: When #new-joke is clicked, load a new joke
    ------------------------------------------------------------ */
 
 // ✍️ Solve it here ✍️
-
-
-
+newJoke.addEventListener("click", (event) => {
+  fetchJoke();
+});
 
 /* ------------------------------------------------------------
    Task 3: Load a joke when the page opens
    ------------------------------------------------------------ */
 
 // ✍️ Solve it here ✍️
-
-

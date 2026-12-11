@@ -1,29 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Random Joke Generator — Week 7</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Joke Generator — Week 7</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header>
+        <h1>😄 Random Joke</h1>
+        <p class="hint">Powered by a real API. Click below for a new one.</p>
+      </header>
 
-  <main class="card">
+      <section class="joke">
+        <p id="setup" class="setup">Loading...</p>
+        <p id="punchline" class="punchline"></p>
+      </section>
 
-    <header>
-      <h1>😄 Random Joke</h1>
-      <p class="hint">Powered by a real API. Click below for a new one.</p>
-    </header>
+      <button id="new-joke" class="btn">New Joke 🔄</button>
+    </main>
 
-    <section class="joke">
-      <p id="setup" class="setup">Loading...</p>
-      <p id="punchline" class="punchline"></p>
-    </section>
-
-    <button id="new-joke" class="btn">New Joke 🔄</button>
-
-  </main>
-
-  <script src="main.js"></script>
-</body>
+    <script src="main.js"></script>
+  </body>
 </html>
